@@ -7,7 +7,11 @@ import './index.css';
 if (typeof window !== 'undefined') {
   const isWsError = (msg: unknown) => {
     const s = String(msg || '');
-    return s.includes('WebSocket') || s.includes('ws://') || s.includes('wss://');
+    return (
+      s.includes('WebSocket closed without opened') ||
+      s.includes('failed to connect to websocket') ||
+      (s.includes('@vite/client') && s.includes('WebSocket'))
+    );
   };
 
   window.addEventListener('error', (event) => {

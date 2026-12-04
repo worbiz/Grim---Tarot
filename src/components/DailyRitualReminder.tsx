@@ -36,7 +36,6 @@ import { useLanguage } from '../i18n/LanguageContext';
 interface DailyRitualReminderProps {
   onStartDailyDraw: () => void;
   onGoToJournal?: () => void;
-  compact?: boolean;
 }
 
 export const DailyRitualReminder: React.FC<DailyRitualReminderProps> = ({
@@ -113,7 +112,7 @@ export const DailyRitualReminder: React.FC<DailyRitualReminderProps> = ({
       );
       setToastMessage(t('notificationsActive', 'Browser-Benachrichtigungen erfolgreich autorisiert!'));
     } else if (res === 'denied') {
-      setToastMessage('Browser notifications blocked');
+      setToastMessage(t('notificationsBlocked', 'Browser-Benachrichtigungen sind blockiert.'));
     }
   };
 
@@ -127,7 +126,7 @@ export const DailyRitualReminder: React.FC<DailyRitualReminderProps> = ({
     );
 
     if (dispatched) {
-      setToastMessage('Notification test dispatched');
+      setToastMessage(t('notificationTestDispatched', 'Test-Benachrichtigung gesendet'));
     } else {
       setToastMessage(t('dailyRitualTitle', 'GrimTarot Ritual'));
     }
@@ -320,7 +319,7 @@ export const DailyRitualReminder: React.FC<DailyRitualReminderProps> = ({
                       {t('reminderSettingsTitle', 'Tägliches Ritual & Erinnerung')}
                     </h4>
                     <p className="text-[10px] text-[#71717a]">
-                      Offline & Diskret
+                      {t('offlineBadge', 'Offline')}
                     </p>
                   </div>
                 </div>
@@ -498,7 +497,7 @@ export const DailyRitualReminder: React.FC<DailyRitualReminderProps> = ({
                 <div className="p-3 rounded bg-[#0a0a0b] border border-[#27272a] flex items-start gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-[#c5a059] shrink-0 mt-0.5" />
                   <p className="text-[10px] text-[#71717a] leading-relaxed">
-                    <strong className="text-[#a1a1aa]">100% Offline:</strong> Local storage only.
+                    <strong className="text-[#a1a1aa]">100% Offline:</strong> {t('journalSubtitle', 'Alle Einstellungen bleiben ausschließlich lokal auf deinem Gerät gespeichert.')}
                   </p>
                 </div>
               </div>

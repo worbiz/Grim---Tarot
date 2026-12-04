@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, BookOpen, Eye, RotateCw, Flame } from 'lucide-react';
+import { Sparkles, BookOpen, Eye, Flame } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SupportedLanguage } from '../i18n/types';
 
@@ -404,57 +404,83 @@ export const ThothGuide: React.FC = () => {
         <div className="flex items-center gap-2 text-[#58a6ff]">
           <Flame className="w-4 h-4 text-[#e69d45]" />
           <h3 className="text-sm font-serif font-bold text-[#f4f4f5]">
-            Elementarwürden – Der Einfluss der Elemente (Elemental Dignities)
+            {language === 'de'
+              ? 'Elementarwürden – Der Einfluss der Elemente (Elemental Dignities)'
+              : 'Elemental Dignities – The Interplay of Elements'}
           </h3>
         </div>
         <p className="text-[#a1a1aa]">
-          In der Tradition des Hermetic Order of the Golden Dawn und im Crowley Thoth Tarot besitzen Karten keine statische Bedeutung. Ihre Wirkungskraft wird durch die alchemistische Beziehung der vier Elemente (<strong className="text-[#e69d45]">Feuer</strong>, <strong className="text-[#58a6ff]">Wasser</strong>, <strong className="text-[#79c0ff]">Luft</strong>, <strong className="text-[#7ee787]">Erde</strong>) zu ihren Nachbarkarten gestärkt, abgeschwächt oder neutralisiert.
+          {language === 'de' ? (
+            <>
+              In der Tradition des Hermetic Order of the Golden Dawn und im Crowley Thoth Tarot besitzen Karten keine statische Bedeutung. Ihre Wirkungskraft wird durch die alchemistische Beziehung der vier Elemente (<strong className="text-[#e69d45]">Feuer</strong>, <strong className="text-[#58a6ff]">Wasser</strong>, <strong className="text-[#79c0ff]">Luft</strong>, <strong className="text-[#7ee787]">Erde</strong>) zu ihren Nachbarkarten gestärkt, abgeschwächt oder neutralisiert.
+            </>
+          ) : (
+            <>
+              In the Hermetic Order of the Golden Dawn and Crowley Thoth tradition, cards never carry a static meaning alone. Their strength is amplified, weakened, or neutralized through the alchemical interaction of the four elements (<strong className="text-[#e69d45]">Fire</strong>, <strong className="text-[#58a6ff]">Water</strong>, <strong className="text-[#79c0ff]">Air</strong>, <strong className="text-[#7ee787]">Earth</strong>) with neighboring cards.
+            </>
+          )}
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
           <div className="p-3 rounded bg-[#0a0a0b] border border-[#27272a] space-y-1">
             <span className="font-mono text-[#e69d45] font-bold text-[11px] block">
-              ▲+△ Feuer & Luft (Aktiv & Befreundet)
+              {language === 'de' ? '▲+△ Feuer & Luft (Aktiv & Befreundet)' : '▲+△ Fire & Air (Active & Friendly)'}
             </span>
             <p className="text-[#d4d4d8] text-[11px]">
-              Luft nährt das Feuer; Feuer erwärmt die Luft. Ideen werden zu feurigen Taten; Inspiration verbrennt Zweifel.
+              {language === 'de'
+                ? 'Luft nährt das Feuer; Feuer erwärmt die Luft. Ideen werden zu feurigen Taten; Inspiration verbrennt Zweifel.'
+                : 'Air feeds the fire; Fire warms and expands Air. Ideas ignite decisive action; inspiration burns away doubt.'}
             </p>
           </div>
 
           <div className="p-3 rounded bg-[#0a0a0b] border border-[#27272a] space-y-1">
             <span className="font-mono text-[#7ee787] font-bold text-[11px] block">
-              ▼+▽ Wasser & Erde (Passiv & Fruchtbar)
+              {language === 'de' ? '▼+▽ Wasser & Erde (Passiv & Fruchtbar)' : '▼+▽ Water & Earth (Passive & Fertile)'}
             </span>
             <p className="text-[#d4d4d8] text-[11px]">
-              Wasser tränkt die Erde; Erde verleiht dem Wasser Form. Tiefe Gefühle kristallisieren in greifbarer Form.
+              {language === 'de'
+                ? 'Wasser tränkt die Erde; Erde verleiht dem Wasser Form. Tiefe Gefühle kristallisieren in greifbarer Form.'
+                : 'Water nourishes Earth; Earth gives container and form to Water. Deep feelings crystallize into tangible results.'}
             </p>
           </div>
 
           <div className="p-3 rounded bg-[#0a0a0b] border border-[#ff7b72]/30 space-y-1">
             <span className="font-mono text-[#ff7b72] font-bold text-[11px] block">
-              ▲⚡▼ Feuer & Wasser (Feindlich / Gegensätzlich)
+              {language === 'de' ? '▲⚡▼ Feuer & Wasser (Feindlich / Gegensätzlich)' : '▲⚡▼ Fire & Water (Contrary / Hostile)'}
             </span>
             <p className="text-[#d4d4d8] text-[11px]">
-              Wasser löscht Feuer; Feuer bringt Wasser zum Kochen. Emotionale Reibung, Leidenschaft versus Gefühlskälte.
+              {language === 'de'
+                ? 'Wasser löscht Feuer; Feuer bringt Wasser zum Kochen. Emotionale Reibung, Leidenschaft versus Gefühlskälte.'
+                : 'Water extinguishes Fire; Fire boils Water into steam. Emotional friction, passion versus guarded restraint.'}
             </p>
           </div>
 
           <div className="p-3 rounded bg-[#0a0a0b] border border-[#ff9b72]/30 space-y-1">
             <span className="font-mono text-[#ff9b72] font-bold text-[11px] block">
-              △⚡▽ Luft & Erde (Feindlich / Hemmend)
+              {language === 'de' ? '△⚡▽ Luft & Erde (Feindlich / Hemmend)' : '△⚡▽ Air & Earth (Contrary / Inhibiting)'}
             </span>
             <p className="text-[#d4d4d8] text-[11px]">
-              Erde erstickt den Wind; Wind wirbelt Staub auf. Abstrakte Pläne prallen auf starre materielle Widerstände.
+              {language === 'de'
+                ? 'Erde erstickt den Wind; Wind wirbelt Staub auf. Abstrakte Pläne prallen auf starre materielle Widerstände.'
+                : 'Earth smothers Air; Air scatters Earth as dust. Abstract theories collide with rigid material resistance.'}
             </p>
           </div>
         </div>
 
         <div className="p-3 rounded bg-[#0a0a0b] border border-[#c5a059]/30 space-y-1">
           <span className="font-mono text-[10px] text-[#c5a059] uppercase font-bold block">
-            ✦ Alchemistische Quintessenz in GrimTarot
+            {language === 'de' ? '✦ Alchemistische Quintessenz in GrimTarot' : '✦ Alchemical Quintessence in GrimTarot'}
           </span>
           <p className="text-[#d4d4d8] text-[11px]">
-            In GrimTarot berechnet das System für jede Legung automatisch den <strong>Elementaren Harmonie-Index (0-100%)</strong>, ermittelt fehlende und herrschende Elemente und liefert spezifischen alchemistischen Rat nach Crowleys Book of Thoth.
+            {language === 'de' ? (
+              <>
+                In GrimTarot berechnet das System für jede Legung automatisch den <strong>Elementaren Harmonie-Index (0-100%)</strong>, ermittelt fehlende und herrschende Elemente und liefert spezifischen alchemistischen Rat nach Crowleys Book of Thoth.
+              </>
+            ) : (
+              <>
+                GrimTarot automatically computes the <strong>Elemental Harmony Index (0-100%)</strong> for every spread, identifies dominant and missing elements, and delivers tailored alchemical guidance from Crowley&apos;s Book of Thoth.
+              </>
+            )}
           </p>
         </div>
       </div>

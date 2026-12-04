@@ -5,17 +5,15 @@
     <!-- 2. Manifest & Komponenten-Exposure Härtung -->
     <application
         android:label="GrimTarot"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher"
+        android:icon="@android:drawable/sym_def_app_icon"
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:usesCleartextTraffic="false"
         android:networkSecurityConfig="@xml/network_security_config"
-        android:debuggable="false"
         android:extractNativeLibs="false"
         android:supportsRtl="true"
-        android:theme="@style/Theme.GrimTarot">
+        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
 
         <!-- MainActivity: Explizit exportiert für Launcher, Task-Hijacking Schutz via singleTask & taskAffinity="" -->
         <activity

@@ -46,7 +46,7 @@ export const CardLexicon: React.FC = () => {
           {t('lexiconTitle', 'Aleister Crowley Thoth Kartendeck')}
         </h2>
         <p className="text-xs text-[#a1a1aa] max-w-sm mx-auto leading-relaxed">
-          {t('lexiconSubtitle', 'Alle 78 Karten mit tiefgründigen Deutungen für alle 5 Legesysteme, Crowley-Symbolik & Astrologie.')}
+          {t('lexiconSubtitle', 'Alle 78 Karten mit tiefgründigen Deutungen für alle 7 Legesysteme, Crowley-Symbolik & Astrologie.')}
         </p>
       </div>
 

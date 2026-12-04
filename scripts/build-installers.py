@@ -367,8 +367,8 @@ Thoth Tarot Orakel mit allen 78 Karten und Legesystemen.
 %install
 mkdir -p %{{buildroot}}/opt
 mkdir -p %{{buildroot}}/usr
-cp -r /app/applet/build_tmp/deb/opt/* %{{buildroot}}/opt/
-cp -r /app/applet/build_tmp/deb/usr/* %{{buildroot}}/usr/
+cp -r {deb_root}/opt/* %{{buildroot}}/opt/
+cp -r {deb_root}/usr/* %{{buildroot}}/usr/
 
 %files
 /opt/grimtarot
@@ -593,7 +593,6 @@ manifest_xml = f'''<?xml version="1.0" encoding="utf-8"?>
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:usesCleartextTraffic="false"
         android:networkSecurityConfig="@xml/network_security_config"
-        android:debuggable="false"
         android:extractNativeLibs="false"
         android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
         <activity
@@ -687,5 +686,8 @@ with open(manifest_json_path, "w", encoding="utf-8") as f:
     json.dump(manifest_data, f, indent=2, ensure_ascii=False)
 
 shutil.copy2(manifest_json_path, os.path.join(DIST_DOWNLOADS_DIR, "installers.json"))
+tmp_build_dir = os.path.join(BASE_DIR, "build_tmp")
+if os.path.exists(tmp_build_dir):
+    shutil.rmtree(tmp_build_dir)
 print(f"\nManifest saved to {manifest_json_path}")
-print("All 6 offline installation packages have been built successfully!")
+print("All available offline installation packages have been built successfully!")

@@ -38,14 +38,9 @@
 }
 
 # ===================================================================
-# 3. AndroidX Security Crypto & KeyStore Spezifische Regeln
+# 3. AndroidKeyStore Native JNI Schutz
 # ===================================================================
--keep class androidx.security.crypto.EncryptedSharedPreferences { *; }
--keep class androidx.security.crypto.EncryptedFile { *; }
--keep class androidx.security.crypto.MasterKey { *; }
--dontwarn com.google.crypto.tink.**
-
-# Erhalte Native JNI Methoden für AndroidKeyStore & Tink
+# Erhalte Native JNI Methoden für AndroidKeyStore
 -keepclasseswithmembernames class * {
     native <methods>;
 }
@@ -56,7 +51,7 @@
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }
--keep class androidx.webkit.** { *; }
+-keep class androidx.webkit.WebViewAssetLoader** { *; }
 
 # ===================================================================
 # 5. Kotlin Stdlib & Coroutines Rules

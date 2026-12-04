@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { SpreadDef, DrawnCard, ThothCard } from '../types/tarot';
 import { THOTH_DECK } from '../data/thothDeck';
 import { ThothCardView } from './ThothCardView';
@@ -54,15 +54,27 @@ export const CardShuffleDraw: React.FC<CardShuffleDrawProps> = ({
     });
   };
 
-  // Initialize shuffled deck
-  useEffect(() => {
-    shuffleDeck();
+  const timersRef = useRef<number[]>([]);
+
+  const clearAllTimers = useCallback(() => {
+    timersRef.current.forEach(id => window.clearTimeout(id));
+    timersRef.current = [];
   }, []);
 
-  const shuffleDeck = () => {
+  const scheduleTimeout = useCallback((fn: () => void, delayMs: number) => {
+    const id = window.setTimeout(() => {
+      timersRef.current = timersRef.current.filter(tId => tId !== id);
+      fn();
+    }, delayMs);
+    timersRef.current.push(id);
+    return id;
+  }, []);
+
+  const shuffleDeck = useCallback(() => {
+    clearAllTimers();
     setIsShuffling(true);
     setRevealingCard(null);
-    setTimeout(() => {
+    scheduleTimeout(() => {
       const deckCopy = [...THOTH_DECK];
       for (let i = deckCopy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -71,7 +83,13 @@ export const CardShuffleDraw: React.FC<CardShuffleDrawProps> = ({
       setShuffledDeck(deckCopy);
       setIsShuffling(false);
     }, 600);
-  };
+  }, [clearAllTimers, scheduleTimeout]);
+
+  // Initialize shuffled deck and clean up timers on unmount
+  useEffect(() => {
+    shuffleDeck();
+    return () => clearAllTimers();
+  }, [shuffleDeck, clearAllTimers]);
 
   const handleDrawCard = (cardIndexInDeck: number) => {
     if (drawnCards.length >= spread.cardCount || isShuffling || revealingCard) return;
@@ -101,12 +119,12 @@ export const CardShuffleDraw: React.FC<CardShuffleDrawProps> = ({
     });
 
     // Start 3D Flip Animation
-    setTimeout(() => {
+    scheduleTimeout(() => {
       setRevealingCard(prev => (prev ? { ...prev, isFlipped: true } : null));
     }, 250);
 
     // After flip animation concludes, commit to drawn collection
-    setTimeout(() => {
+    scheduleTimeout(() => {
       const nextDrawn = [...drawnCards, newDrawn];
       setDrawnCards(nextDrawn);
       setRevealingCard(null);
@@ -114,7 +132,7 @@ export const CardShuffleDraw: React.FC<CardShuffleDrawProps> = ({
       if (nextDrawn.length < spread.cardCount) {
         setActivePositionIndex(prev => prev + 1);
       } else {
-        setTimeout(() => {
+        scheduleTimeout(() => {
           onCompleteReading(nextDrawn);
         }, 900);
       }
@@ -122,18 +140,24 @@ export const CardShuffleDraw: React.FC<CardShuffleDrawProps> = ({
   };
 
   const handleDrawAll = () => {
-    if (isShuffling || revealingCard) return;
-    const cardsToTake = shuffledDeck.slice(0, spread.cardCount);
-    const newDrawnCards: DrawnCard[] = cardsToTake.map((card, idx) => ({
-      positionIndex: spread.positions[idx].index,
-      positionTitle: getPositionTitle(spread.id, spread.positions[idx].index, spread.positions[idx].title),
-      card,
-      isReversed: allowReversed ? Math.random() < 0.35 : false
-    }));
+    if (isShuffling || revealingCard || drawnCards.length >= spread.cardCount) return;
+    const remainingCount = spread.cardCount - drawnCards.length;
+    const cardsToTake = shuffledDeck.slice(0, remainingCount);
+    const additionalCards: DrawnCard[] = cardsToTake.map((card, offset) => {
+      const posDef = spread.positions[drawnCards.length + offset];
+      return {
+        positionIndex: posDef.index,
+        positionTitle: getPositionTitle(spread.id, posDef.index, posDef.title),
+        card,
+        isReversed: allowReversed ? Math.random() < 0.35 : false
+      };
+    });
 
-    setDrawnCards(newDrawnCards);
-    setTimeout(() => {
-      onCompleteReading(newDrawnCards);
+    const combinedDrawn = [...drawnCards, ...additionalCards];
+    setShuffledDeck(prev => prev.slice(remainingCount));
+    setDrawnCards(combinedDrawn);
+    scheduleTimeout(() => {
+      onCompleteReading(combinedDrawn);
     }, 800);
   };
 

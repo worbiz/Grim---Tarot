@@ -2,10 +2,9 @@ import React, { useState } from 'react';
 import { DrawnCard, SpreadId } from '../types/tarot';
 import {
   analyzeElementalDignities,
-  SpreadElementalDignitiesResult,
-  DignityRelation
+  SpreadElementalDignitiesResult
 } from '../utils/elementalDignities';
-import { Flame, Compass, Shield, Sparkles, AlertTriangle, Info, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react';
+import { Flame, Compass, Shield, Sparkles, Info, ChevronDown, ChevronUp } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ThothCardView } from './ThothCardView';
 
@@ -20,7 +19,7 @@ export const ElementalDignitiesView: React.FC<ElementalDignitiesViewProps> = ({
   spreadId,
   spreadName
 }) => {
-  const { t, language, getCardName, getElementName } = useLanguage();
+  const { language, getCardName, getElementName } = useLanguage();
   const [showDoctrineInfo, setShowDoctrineInfo] = useState(false);
   const [expandedPairIndex, setExpandedPairIndex] = useState<number | null>(0);
 
@@ -70,7 +69,7 @@ export const ElementalDignitiesView: React.FC<ElementalDignitiesViewProps> = ({
             {isEn ? 'Elemental Dignities (Elementarwürden)' : 'Elementarwürden – Der Einfluss der Elemente'}
           </h3>
           <p className="text-[11px] text-[#a1a1aa] leading-snug">
-            {isEn
+            {spreadName}: {isEn
               ? 'Inter-elemental sympathies, enmities, and mutual reinforcement according to The Book of Thoth.'
               : 'Gegenseitige Stärkung, Hemmung und alchemistische Wechselwirkung der gezogenen Karten.'}
           </p>

@@ -172,7 +172,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         
         // Startzeit-Integritätsprüfung & Root-Erkennung
-        val audit = AntiTamper.evaluateDeviceIntegrity(this)
+        val audit = AntiTamper.evaluateDeviceIntegrity()
         if (audit.isCompromised) {
             showSecurityWarningDialog(audit)
         }
@@ -206,10 +206,11 @@ class MainActivity : AppCompatActivity() {
 -keepclassmembers class okhttp3.internal.publicsuffix.PublicSuffixDatabase { *; }
 -dontwarn okhttp3.internal.platform.**
 
-# WebKit JavascriptInterface
+# WebKit JavascriptInterface & AssetLoader
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
-}`;
+}
+-keep class androidx.webkit.WebViewAssetLoader** { *; }`;
 
   const manifestSampleCode = `<!-- android/app/src/main/AndroidManifest.xml -->
 <application
@@ -218,7 +219,6 @@ class MainActivity : AppCompatActivity() {
     android:fullBackupContent="false"
     android:usesCleartextTraffic="false"
     android:networkSecurityConfig="@xml/network_security_config"
-    android:debuggable="false"
     android:extractNativeLibs="false">
 
     <activity 

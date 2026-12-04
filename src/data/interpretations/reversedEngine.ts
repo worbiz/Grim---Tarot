@@ -143,8 +143,8 @@ const MAJOR_ARCANA_REVERSED: Record<string, ReversedDynamic> = {
   }
 };
 
-// Suit and Element based reversed dynamics
-function getElementReversedDynamic(element: ElementType, suit?: string): ReversedDynamic {
+// Element based reversed dynamics
+function getElementReversedDynamic(element: ElementType): ReversedDynamic {
   switch (element) {
     case 'Feuer':
       return {
@@ -239,8 +239,8 @@ function getCrowleyTitleNuance(thothTitle?: string): string {
  */
 export function getReversedCardDynamic(
   card: ThothCard,
-  spreadId: SpreadId,
-  positionIndex: number
+  _spreadId: SpreadId,
+  _positionIndex: number
 ): ReversedDynamic {
   // Check Major Arcana dictionary
   const majorDynamic = MAJOR_ARCANA_REVERSED[card.id];
@@ -248,8 +248,8 @@ export function getReversedCardDynamic(
     return majorDynamic;
   }
 
-  // Generate dynamic from Suit, Element, and Crowley Title
-  const base = getElementReversedDynamic(card.element, card.suit);
+  // Generate dynamic from Element and Crowley Title
+  const base = getElementReversedDynamic(card.element);
   const nuance = getCrowleyTitleNuance(card.thothTitle);
 
   if (nuance) {

@@ -1,4 +1,4 @@
-import { DrawnCard, ElementType, SpreadId, ThothCard } from '../types/tarot';
+import { DrawnCard, ElementType, SpreadId } from '../types/tarot';
 
 export type DignityQuality = 'friendly' | 'contrary' | 'neutral' | 'reinforcing' | 'transcendent';
 
@@ -346,7 +346,6 @@ export function analyzeElementalDignities(
   }
 
   // Crowley Synthesis generation based on dominant & conflicting elements
-  const dominantName = dominantElement;
   let crowleySynthesisGerman = '';
   let crowleySynthesisEnglish = '';
   let adviceGerman = '';

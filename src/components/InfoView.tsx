@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, Globe, ShieldCheck, Cpu, HardDrive, Lock, ShieldAlert } from 'lucide-react';
+import { Globe, ShieldCheck, Cpu, HardDrive } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { OfflineInstallersHub } from './OfflineInstallersHub';
 import { SecurityAuditModal } from './SecurityAuditModal';

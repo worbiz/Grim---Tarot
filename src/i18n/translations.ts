@@ -24,7 +24,7 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> 
     // Spread Selection
     spreadSelectionBadge: 'Aleister Crowley Thoth Orakel',
     spreadSelectionTitle: 'Wähle dein Legesystem',
-    spreadSelectionSubtitle: '5 klassische Legemuster nach der authentischen Crowley & Lady Frieda Harris Symbolik. 100% offline nutzbar.',
+    spreadSelectionSubtitle: '7 klassische Legemuster nach der authentischen Crowley & Lady Frieda Harris Symbolik. 100% offline nutzbar.',
     questionLabel: 'Deine Frage oder Absicht (Optional)',
     questionPlaceholder: 'z.B. Welcher Pfad eröffnet sich mir jetzt?',
     cardsCountLabel: 'Karten',
@@ -78,7 +78,7 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> 
     // Lexicon
     lexiconBadge: 'Enzyklopädie',
     lexiconTitle: 'Aleister Crowley Thoth Kartendeck',
-    lexiconSubtitle: 'Alle 78 Karten mit tiefgründigen Deutungen für alle 5 Legesysteme, Crowley-Symbolik & Astrologie.',
+    lexiconSubtitle: 'Alle 78 Karten mit tiefgründigen Deutungen für alle 7 Legesysteme, Crowley-Symbolik & Astrologie.',
     searchPlaceholder: 'Suche nach Name, Crowley-Titel (z.B. Tugend), Widder...',
     filterAll: 'Alle',
     filterMajor: 'Große Arkana (Atu)',
@@ -144,7 +144,7 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> 
     // Spread Selection
     spreadSelectionBadge: 'Aleister Crowley Thoth Oracle',
     spreadSelectionTitle: 'Choose Your Spread',
-    spreadSelectionSubtitle: '5 classical spread patterns based on authentic Crowley & Lady Frieda Harris symbolism. 100% offline.',
+    spreadSelectionSubtitle: '7 classical spread patterns based on authentic Crowley & Lady Frieda Harris symbolism. 100% offline.',
     questionLabel: 'Your Question or Intention (Optional)',
     questionPlaceholder: 'e.g. Which path is opening for me now?',
     cardsCountLabel: 'Cards',
@@ -199,7 +199,7 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> 
     // Lexicon
     lexiconBadge: 'Encyclopedia',
     lexiconTitle: 'Aleister Crowley Thoth Tarot Deck',
-    lexiconSubtitle: 'All 78 cards with in-depth interpretations for all 5 spreads, Crowley symbolism & astrology.',
+    lexiconSubtitle: 'All 78 cards with in-depth interpretations for all 7 spreads, Crowley symbolism & astrology.',
     searchPlaceholder: 'Search by name, Crowley title (e.g. Virtue), Aries...',
     filterAll: 'All',
     filterMajor: 'Major Arcana (Atu)',
@@ -265,7 +265,7 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> 
     // Spread Selection
     spreadSelectionBadge: 'Oráculo Thoth de Aleister Crowley',
     spreadSelectionTitle: 'Elige tu Tirada',
-    spreadSelectionSubtitle: '5 patrones clásicos de tiradas basados en el simbolismo de Crowley y Lady Frieda Harris. 100% offline.',
+    spreadSelectionSubtitle: '7 patrones clásicos de tiradas basados en el simbolismo de Crowley y Lady Frieda Harris. 100% offline.',
     questionLabel: 'Tu pregunta o intención (Opcional)',
     questionPlaceholder: 'ej. ¿Qué camino se abre ante mí ahora?',
     cardsCountLabel: 'Cartas',
@@ -320,7 +320,7 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> 
     // Lexicon
     lexiconBadge: 'Enciclopedia',
     lexiconTitle: 'Baraja Thoth de Aleister Crowley',
-    lexiconSubtitle: 'Las 78 cartas con interpretaciones para las 5 tiradas, simbolismo de Crowley y astrología.',
+    lexiconSubtitle: 'Las 78 cartas con interpretaciones para las 7 tiradas, simbolismo de Crowley y astrología.',
     searchPlaceholder: 'Buscar por nombre, título de Crowley (ej. Virtud), Aries...',
     filterAll: 'Todas',
     filterMajor: 'Arcanos Mayores (Atu)',
@@ -386,7 +386,7 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> 
     // Spread Selection
     spreadSelectionBadge: 'Oracle Thoth d\'Aleister Crowley',
     spreadSelectionTitle: 'Choisissez Votre Tirage',
-    spreadSelectionSubtitle: '5 tirages classiques fondés sur la symbolique de Crowley & Lady Frieda Harris. 100% hors-ligne.',
+    spreadSelectionSubtitle: '7 tirages classiques fondés sur la symbolique de Crowley & Lady Frieda Harris. 100% hors-ligne.',
     questionLabel: 'Votre question ou intention (Optionnel)',
     questionPlaceholder: 'ex. Quel sentier s\'ouvre à moi maintenant ?',
     cardsCountLabel: 'Cartes',
@@ -441,7 +441,7 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> 
     // Lexicon
     lexiconBadge: 'Encyclopédie',
     lexiconTitle: 'Tarot Thoth d\'Aleister Crowley',
-    lexiconSubtitle: 'Les 78 arcanes avec interprétations détaillées pour les 5 tirages, symbolisme et astrologie.',
+    lexiconSubtitle: 'Les 78 arcanes avec interprétations détaillées pour les 7 tirages, symbolisme et astrologie.',
     searchPlaceholder: 'Rechercher par nom, titre de Crowley (ex. Vertu), Bélier...',
     filterAll: 'Toutes',
     filterMajor: 'Arcanes Majeurs (Atu)',
@@ -507,7 +507,7 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> 
     // Spread Selection
     spreadSelectionBadge: 'Оракул Тота Алистера Кроули',
     spreadSelectionTitle: 'Выберите расклад',
-    spreadSelectionSubtitle: '5 классических раскладов по аутентичной символике Кроули и леди Фриды Харрис. 100% офлайн.',
+    spreadSelectionSubtitle: '7 классических раскладов по аутентичной символике Кроули и леди Фриды Харрис. 100% офлайн.',
     questionLabel: 'Ваш вопрос или намерение (Необязательно)',
     questionPlaceholder: 'напр., Какой путь открывается передо мной сейчас?',
     cardsCountLabel: 'Карт',
@@ -562,7 +562,7 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> 
     // Lexicon
     lexiconBadge: 'Энциклопедия',
     lexiconTitle: 'Колода Таро Тота Алистера Кроули',
-    lexiconSubtitle: 'Все 78 карт с глубоким толкованием для всех 5 раскладов, символикой и астрологией.',
+    lexiconSubtitle: 'Все 78 карт с глубоким толкованием для всех 7 раскладов, символикой и астрологией.',
     searchPlaceholder: 'Поиск по имени, титулу (напр., Добродетель), Овен...',
     filterAll: 'Все',
     filterMajor: 'Старшие Арканы (Ату)',
@@ -628,7 +628,7 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> 
     // Spread Selection
     spreadSelectionBadge: 'Aleister Crowley Thoth Kehaneti',
     spreadSelectionTitle: 'Açılım Düzenini Seç',
-    spreadSelectionSubtitle: 'Crowley ve Leydi Frieda Harris sembolizmine dayanan 5 klasik açılım. %100 çevrimdışı.',
+    spreadSelectionSubtitle: 'Crowley ve Leydi Frieda Harris sembolizmine dayanan 7 klasik açılım. %100 çevrimdışı.',
     questionLabel: 'Sorunuz veya Niyetiniz (İsteğe bağlı)',
     questionPlaceholder: 'ör. Şimdi önümde hangi yol açılıyor?',
     cardsCountLabel: 'Kart',
@@ -683,7 +683,7 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> 
     // Lexicon
     lexiconBadge: 'Ansiklopedi',
     lexiconTitle: 'Aleister Crowley Thoth Tarot Destesi',
-    lexiconSubtitle: '5 açılım için derin yorumlar, Crowley sembolizmi ve astrolojiyle tüm 78 kart.',
+    lexiconSubtitle: '7 açılım için derin yorumlar, Crowley sembolizmi ve astrolojiyle tüm 78 kart.',
     searchPlaceholder: 'İsim, Crowley unvanı (ör. Erdem), Koç ile ara...',
     filterAll: 'Tümü',
     filterMajor: 'Büyük Arkana (Atu)',
@@ -749,7 +749,7 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> 
     // Spread Selection
     spreadSelectionBadge: '阿莱斯特·克劳利 托特塔罗神谕',
     spreadSelectionTitle: '选择您的牌阵',
-    spreadSelectionSubtitle: '基于克劳利与芙里达·哈里斯夫人的纯正神秘象征学，精选5大经典牌阵。100%离线可用。',
+    spreadSelectionSubtitle: '基于克劳利与芙里达·哈里斯夫人的纯正神秘象征学，精选7大经典牌阵。100%离线可用。',
     questionLabel: '您的问题或意图 (可选)',
     questionPlaceholder: '例如：当下我该走向何方？',
     cardsCountLabel: '张牌',
@@ -804,7 +804,7 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> 
     // Lexicon
     lexiconBadge: '百科全书',
     lexiconTitle: '阿莱斯特·克劳利 托特塔罗牌全集',
-    lexiconSubtitle: '收录全部78张牌，包含五大牌阵深度释义、克劳利原版象征学及占星对应。',
+    lexiconSubtitle: '收录全部78张牌，包含七大牌阵深度释义、克劳利原版象征学及占星对应。',
     searchPlaceholder: '搜索牌名、专属头衔（如：美德）、白羊座...',
     filterAll: '全部',
     filterMajor: '大阿卡纳 (Atu)',
@@ -870,7 +870,7 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> 
     // Spread Selection
     spreadSelectionBadge: 'アレイスター・クローリー トート・オラクル',
     spreadSelectionTitle: 'スプレッドを選択',
-    spreadSelectionSubtitle: 'クローリーとレディ・フリーダ・ハリスの象徴体系に基づく5つの伝統スプレッド。100%オフライン対応。',
+    spreadSelectionSubtitle: 'クローリーとレディ・フリーダ・ハリスの象徴体系に基づく7つの伝統スプレッド。100%オフライン対応。',
     questionLabel: 'あなたの問い・意図 (任意)',
     questionPlaceholder: '例：今、私の前に開かれている道は？',
     cardsCountLabel: '枚',
@@ -925,7 +925,7 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> 
     // Lexicon
     lexiconBadge: '事典',
     lexiconTitle: 'トート・タロット 78枚全解釈',
-    lexiconSubtitle: '全78枚のカード、5大スプレッドでの位置別解釈、クローリーの象徴と占星術対応。',
+    lexiconSubtitle: '全78枚のカード、7大スプレッドでの位置別解釈、クローリーの象徴と占星術対応。',
     searchPlaceholder: 'カード名、称号（例：徳）、牡羊座で検索...',
     filterAll: 'すべて',
     filterMajor: '大アルカナ (Atu)',

@@ -191,7 +191,8 @@ export function dispatchLocalNotification(title: string, body: string): boolean 
     try {
       new Notification(title, {
         body,
-        badge: '/icons/icon-192.png',
+        badge: '/pwa-192x192.png',
+        icon: '/pwa-192x192.png',
         tag: 'grimtarot-daily-ritual',
       });
       return true;

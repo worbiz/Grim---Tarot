@@ -7,9 +7,9 @@
       "title": "Android (.apk)",
       "filename": "grimtarot-1.0.1.apk",
       "url": "/downloads/grimtarot-1.0.1.apk",
-      "sizeBytes": 32558597,
-      "sizeFormatted": "31.05 MB",
-      "sha256": "936f7c75f3ca92da1929a53e7ca5b8e8a9e499802e7092d85d4d4c6fb46712a1",
+      "sizeBytes": 32659057,
+      "sizeFormatted": "31.15 MB",
+      "sha256": "2593c0e4bedb7667f99f63f95c865e26afa8f1f3d4047109d7caaa554cd98e7a",
       "description": "Gehärtetes Paket nach OWASP MASVS (Cleartext gesperrt, Zero-Secrets, No-Backup, 100% Offline)"
     },
     {
@@ -27,9 +27,9 @@
       "title": "Linux Debian / Ubuntu (.deb)",
       "filename": "grimtarot_1.0.1_amd64.deb",
       "url": "/downloads/grimtarot_1.0.1_amd64.deb",
-      "sizeBytes": 32296912,
-      "sizeFormatted": "30.8 MB",
-      "sha256": "7a5424b74d4e1257cd2bcdc772d3da85f993ee395887259e2ba8264d22fe5ea6",
+      "sizeBytes": 32375824,
+      "sizeFormatted": "30.88 MB",
+      "sha256": "fa46aa3134023d2144f1ccf93d697389666a01cdde0270891782ed7e00c0bad0",
       "description": "Standard Debian/Ubuntu/Mint Paket mit Menüeintrag"
     },
     {
@@ -37,29 +37,19 @@
       "title": "Linux AppImage (.AppImage)",
       "filename": "GrimTarot-1.0.1.AppImage",
       "url": "/downloads/GrimTarot-1.0.1.AppImage",
-      "sizeBytes": 34277552,
-      "sizeFormatted": "32.69 MB",
-      "sha256": "423131592cd8c7ccd700314a409c237e50339f517bdc3bddab52b09e3695e946",
+      "sizeBytes": 34380875,
+      "sizeFormatted": "32.79 MB",
+      "sha256": "bdae73bb4bffa67c42eaa91a3bfd3a7db242e5117e8f935b3df5c038e9cf2625",
       "description": "Portable Ausführungsdatei für alle Linux-Distributionen (Zero-Install)"
-    },
-    {
-      "id": "linux_rpm",
-      "title": "Linux Fedora / RHEL / SUSE (.rpm)",
-      "filename": "grimtarot-1.0.1-1.x86_64.rpm",
-      "url": "/downloads/grimtarot-1.0.1-1.x86_64.rpm",
-      "sizeBytes": 33746126,
-      "sizeFormatted": "32.18 MB",
-      "sha256": "98057ba889053a215a2305ca7be44d87d48132ebe14ce16a556a2e2c7c733cfc",
-      "description": "RedHat, Fedora, CentOS und openSUSE Paket"
     },
     {
       "id": "linux_run",
       "title": "Linux Universal Script (.run)",
       "filename": "grimtarot-1.0.1.run",
       "url": "/downloads/grimtarot-1.0.1.run",
-      "sizeBytes": 33690962,
-      "sizeFormatted": "32.13 MB",
-      "sha256": "1e27f3ce22f84e4ef7dcbb8d78e6456bfd4be9d8792588cfe595bf1577cdac09",
+      "sizeBytes": 33794059,
+      "sizeFormatted": "32.23 MB",
+      "sha256": "52770f286d94dad6d0a8aeca1282d032c3a8659487ccd06e5135fca1837a22f5",
       "description": "Selbstentpackendes Universal-Installationsskript für jedes Linux"
     }
   ]

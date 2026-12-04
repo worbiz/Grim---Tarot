@@ -1,6 +1,5 @@
 package com.rhodon.grimtarot.security
 
-import android.content.Context
 import android.os.Build
 import android.os.Debug
 import java.io.BufferedReader
@@ -41,7 +40,7 @@ object AntiTamper {
         "/system/etc/init.d/99SuperSUDaemon"
     )
 
-    fun evaluateDeviceIntegrity(context: Context): SecurityAuditResult {
+    fun evaluateDeviceIntegrity(): SecurityAuditResult {
         var score = 0
         val detectedFiles = mutableListOf<String>()
         val tips = mutableListOf<String>()

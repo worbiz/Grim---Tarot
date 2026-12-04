@@ -5,6 +5,7 @@ import { CUPS_INTERPRETATIONS } from './cupsInterpretations';
 import { SWORDS_INTERPRETATIONS } from './swordsInterpretations';
 import { DISKS_INTERPRETATIONS } from './disksInterpretations';
 import { getReversedCardDynamic, ReversedDynamic } from './reversedEngine';
+import { SPREADS } from '../spreads';
 
 export { getReversedCardDynamic };
 export type { ReversedDynamic };
@@ -303,16 +304,22 @@ function getBasePositionInterpretationDetail(
     }
   }
 
-  // Fallback
+  // Fallback using SPREADS definition (e.g., thelemisches_kreuz, astrologische_haeuser)
+  const spreadDef = SPREADS.find(s => s.id === spreadId);
+  const posDef = spreadDef?.positions.find(p => p.index === positionIndex);
+
   return {
     spreadId,
-    spreadName: spreadId,
+    spreadName: spreadDef?.name || spreadId,
     positionIndex,
-    positionTitle: `Position ${positionIndex + 1}`,
-    positionRole: 'Positionsdeutung',
+    positionTitle: posDef?.title || `Position ${positionIndex + 1}`,
+    positionRole: posDef?.shortLabel || 'Positionsdeutung',
     interpretation: card.uprightMeaning.general,
-    esotericContext: card.astrology,
-    actionAdvice: card.uprightMeaning.advice
+    esotericContext: posDef
+      ? `${card.element} • ${card.astrology} • ${posDef.description}`
+      : `${card.element} • ${card.astrology}`,
+    actionAdvice: card.uprightMeaning.advice,
+    shadowWarning: card.shadowMeaning
   };
 }
 

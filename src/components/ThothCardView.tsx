@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ThothCard, SpreadId } from '../types/tarot';
-import { Sparkles, Compass, Moon, Flame, Shield, X, Layers, Sun, Columns3, Heart, Info, RotateCw, AlertCircle, ArrowDownCircle } from 'lucide-react';
+import { Sparkles, Compass, Moon, Flame, Shield, X, Layers, Sun, Columns3, Heart, Info, RotateCw, ArrowDownCircle, PlusCircle, CircleDot } from 'lucide-react';
 import { CARD_BACK_IMAGE, getCardArtwork } from '../data/cardArtworks';
 import { getPositionInterpretationDetail, getReversedCardDynamic } from '../data/interpretations';
 import { SPREADS } from '../data/spreads';
@@ -342,7 +342,7 @@ export const ThothCardView: React.FC<ThothCardViewProps> = ({
                     : 'border-transparent text-[#71717a] hover:text-[#d4d4d8]'
                 }`}
               >
-                <Layers className="w-3.5 h-3.5" /> {t('positionInterpretationsTab', '5 Legesysteme')}
+                <Layers className="w-3.5 h-3.5" /> {t('positionInterpretationsTab', '7 Legesysteme')}
               </button>
               <button
                 onClick={() => setModalTab('symbolism')}
@@ -379,6 +379,8 @@ export const ThothCardView: React.FC<ThothCardViewProps> = ({
                         {s.id === 'vier_karten' && <Compass className="w-3 h-3" />}
                         {s.id === 'sieben_karten' && <Sparkles className="w-3 h-3" />}
                         {s.id === 'liebes_beziehung' && <Heart className="w-3 h-3" />}
+                        {s.id === 'thelemisches_kreuz' && <PlusCircle className="w-3 h-3" />}
+                        {s.id === 'astrologische_haeuser' && <CircleDot className="w-3 h-3" />}
                         <span>{spreadName}</span>
                       </button>
                     );

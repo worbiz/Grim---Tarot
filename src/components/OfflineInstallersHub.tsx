@@ -4,16 +4,11 @@ import {
   Smartphone,
   Monitor,
   Terminal,
-  CheckCircle2,
-  FileCode,
-  ShieldCheck,
   HardDrive,
   Copy,
   Check,
-  ExternalLink,
   ChevronDown,
-  ChevronUp,
-  Cpu
+  ChevronUp
 } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
 
@@ -34,9 +29,9 @@ const FALLBACK_PACKAGES: PackageInfo[] = [
     title: 'Android (.apk)',
     filename: 'grimtarot-1.0.1.apk',
     url: '/downloads/grimtarot-1.0.1.apk',
-    sizeBytes: 32000000,
-    sizeFormatted: '31.8 MB',
-    sha256: 'e89a42f8b5020718d044f56f189c4238ad8234857b1ce818c7d0d0879c32e541',
+    sizeBytes: 32659043,
+    sizeFormatted: '31.15 MB',
+    sha256: '827f62526d331bc74b5da15aa4f91c1420a851f6e28feb99f1f4c2eb875c84f2',
     description: 'Gehärtetes Paket nach OWASP MASVS (Cleartext gesperrt, Zero-Secrets, No-Backup, 100% Offline)'
   },
   {
@@ -44,50 +39,40 @@ const FALLBACK_PACKAGES: PackageInfo[] = [
     title: 'Microsoft Windows (.exe)',
     filename: 'GrimTarot-Setup-1.0.1.exe',
     url: '/downloads/GrimTarot-Setup-1.0.1.exe',
-    sizeBytes: 32200000,
-    sizeFormatted: '32.1 MB',
-    sha256: '921bf302d93e1b74844c82e61df3f6a27e7d6928e08f51a7b1b36e921d7821f0',
-    description: 'Vollständiger Windows-Setup-Installer mit Startmenü- & Desktop-Verknüpfung'
+    sizeBytes: 32494093,
+    sizeFormatted: '30.99 MB',
+    sha256: '962bdbd5b6e78648987780f370a4eeecf3a01a0d646183cf6d74c185319f2587',
+    description: 'Kompletter Windows-Installer mit Desktop- & Startmenü-Verknüpfungen'
   },
   {
     id: 'linux_deb',
     title: 'Linux Debian / Ubuntu (.deb)',
     filename: 'grimtarot_1.0.1_amd64.deb',
     url: '/downloads/grimtarot_1.0.1_amd64.deb',
-    sizeBytes: 31900000,
-    sizeFormatted: '31.7 MB',
-    sha256: '419ae8027419e710b84c81093e0b2d6582a7e910e192c7d91e84a20b8f192b67',
-    description: 'Debian, Ubuntu, Linux Mint & Pop!_OS Paket mit Desktop-Launcher'
+    sizeBytes: 32376220,
+    sizeFormatted: '30.88 MB',
+    sha256: '2685695c97d8ba801141274ce70236668ed29cea0db0db72877013e0f97a70d1',
+    description: 'Standard Debian/Ubuntu/Mint Paket mit Menüeintrag'
   },
   {
     id: 'linux_appimage',
     title: 'Linux AppImage (.AppImage)',
     filename: 'GrimTarot-1.0.1.AppImage',
     url: '/downloads/GrimTarot-1.0.1.AppImage',
-    sizeBytes: 31900000,
-    sizeFormatted: '31.8 MB',
-    sha256: '731b9204e84920b741829e0172e04b7189c8a192d8471e92c7104b9281a8c901',
-    description: 'Portables AppImage für alle Linux-Distributionen (Keine Installation nötig)'
-  },
-  {
-    id: 'linux_rpm',
-    title: 'Linux Fedora / RHEL / SUSE (.rpm)',
-    filename: 'grimtarot-1.0.1-1.x86_64.rpm',
-    url: '/downloads/grimtarot-1.0.1-1.x86_64.rpm',
-    sizeBytes: 31900000,
-    sizeFormatted: '31.8 MB',
-    sha256: 'b918ae8204e819b27419e072b01e92d7184a20b7194c7e8104e92810a7192801',
-    description: 'RedHat, Fedora, CentOS, Rocky Linux und openSUSE Paket'
+    sizeBytes: 34384515,
+    sizeFormatted: '32.79 MB',
+    sha256: '2f32a264d98f1bb38a6e334210ccb7195734c377b3f45dc844c2d4b1ceb93375',
+    description: 'Portable Ausführungsdatei für alle Linux-Distributionen (Zero-Install)'
   },
   {
     id: 'linux_run',
     title: 'Linux Universal Script (.run)',
     filename: 'grimtarot-1.0.1.run',
     url: '/downloads/grimtarot-1.0.1.run',
-    sizeBytes: 31900000,
-    sizeFormatted: '31.8 MB',
-    sha256: '1849a20b719e8471b0284e910e284b7194a20b8104e7192b01e829b4710a8201',
-    description: 'Selbstentpackendes Universal-Installationsskript für jede Linux-Distribution'
+    sizeBytes: 33797096,
+    sizeFormatted: '32.23 MB',
+    sha256: '2c4350a80975d4efddb94ee9674cad9363e75c88fbcb7000bab0149db37741c8',
+    description: 'Selbstentpackendes Universal-Installationsskript für jedes Linux'
   }
 ];
 
@@ -202,7 +187,7 @@ export const OfflineInstallersHub: React.FC = () => {
           }`}
         >
           <Terminal className="w-3.5 h-3.5" />
-          <span>Linux (4)</span>
+          <span>Linux ({packages.filter(p => p.id.startsWith('linux')).length})</span>
         </button>
       </div>
 
@@ -332,7 +317,9 @@ export const OfflineInstallersHub: React.FC = () => {
           >
             <span className="flex items-center gap-2">
               <Terminal className="w-3.5 h-3.5 text-[#e69d45]" />
-              <strong>Linux (.deb, .AppImage, .rpm, .run) installieren</strong>
+              <strong>
+                Linux ({packages.some(p => p.id === 'linux_rpm') ? '.deb, .AppImage, .rpm, .run' : '.deb, .AppImage, .run'}) installieren
+              </strong>
             </span>
             {expandedGuide === 'linux' ? <ChevronUp className="w-4 h-4 text-[#c5a059]" /> : <ChevronDown className="w-4 h-4 text-[#71717a]" />}
           </button>
@@ -350,12 +337,14 @@ export const OfflineInstallersHub: React.FC = () => {
                   chmod +x GrimTarot-1.0.1.AppImage && ./GrimTarot-1.0.1.AppImage
                 </code>
               </div>
-              <div>
-                <strong className="text-[#f4f4f5] block">Fedora / RHEL / SUSE (.rpm):</strong>
-                <code className="block bg-[#18181b] p-1.5 rounded text-[10px] text-[#c5a059] mt-0.5">
-                  sudo rpm -ivh grimtarot-1.0.1-1.x86_64.rpm
-                </code>
-              </div>
+              {packages.some(p => p.id === 'linux_rpm') && (
+                <div>
+                  <strong className="text-[#f4f4f5] block">Fedora / RHEL / SUSE (.rpm):</strong>
+                  <code className="block bg-[#18181b] p-1.5 rounded text-[10px] text-[#c5a059] mt-0.5">
+                    sudo rpm -ivh grimtarot-1.0.1-1.x86_64.rpm
+                  </code>
+                </div>
+              )}
               <div>
                 <strong className="text-[#f4f4f5] block">Universal Script (.run):</strong>
                 <code className="block bg-[#18181b] p-1.5 rounded text-[10px] text-[#c5a059] mt-0.5">

@@ -29,7 +29,7 @@ function AppContent() {
     const updateStatus = () => setRitualStatus(getDailyRitualStatus());
     window.addEventListener('focus', updateStatus);
     return () => window.removeEventListener('focus', updateStatus);
-  }, [readingStep]);
+  }, []);
 
   // Flow handlers
   const handleSelectSpread = (spread: SpreadDef, question?: string) => {

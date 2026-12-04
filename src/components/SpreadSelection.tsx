@@ -61,7 +61,7 @@ export const SpreadSelection: React.FC<SpreadSelectionProps> = ({ onSelectSpread
           {t('spreadSelectionTitle', 'Wähle dein Legesystem')}
         </h1>
         <p className="text-xs text-[#a1a1aa] max-w-md mx-auto leading-relaxed">
-          {t('spreadSelectionSubtitle', '5 klassische Legemuster nach der authentischen Crowley & Lady Frieda Harris Symbolik. 100% offline nutzbar.')}
+          {t('spreadSelectionSubtitle', '7 klassische Legemuster nach der authentischen Crowley & Lady Frieda Harris Symbolik. 100% offline nutzbar.')}
         </p>
       </div>
 

@@ -4,7 +4,7 @@ import { ThothCardView } from './ThothCardView';
 import { generateReadingSynthesis, saveReadingToJournal } from '../utils/synthesisEngine';
 import {
   Sparkles, Save, RotateCcw, RotateCw, BookOpen, Flame, Shield,
-  Compass, Check, AlertCircle, Layers, ArrowDownCircle, CircleDot, PlusCircle, FileDown
+  Compass, Check, AlertCircle, Layers, ArrowDownCircle, FileDown
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { getPositionInterpretationDetail } from '../data/interpretations';
@@ -28,7 +28,7 @@ export const ReadingResult: React.FC<ReadingResultProps> = ({
   onNewReading,
   onGoToJournal
 }) => {
-  const [selectedCard, setSelectedCard] = useState<DrawnCard>(drawnCards[0]);
+  const [selectedPositionIndex, setSelectedPositionIndex] = useState<number>(drawnCards[0]?.positionIndex ?? 0);
   const [userNotes, setUserNotes] = useState('');
   const [isSaved, setIsSaved] = useState(false);
   const [aiAnalysis, setAiAnalysis] = useState<string | null>(null);
@@ -69,6 +69,9 @@ export const ReadingResult: React.FC<ReadingResultProps> = ({
     isReversed: !!cardsOrientation[d.positionIndex]
   }));
 
+  const selectedCard =
+    effectiveDrawnCards.find(d => d.positionIndex === selectedPositionIndex) || effectiveDrawnCards[0];
+
   const synthesis = generateReadingSynthesis(effectiveDrawnCards, localizedSpreadName, question, spread.id);
   const elementalDignitiesSummary = analyzeElementalDignities(effectiveDrawnCards, spread.id);
 
@@ -103,7 +106,7 @@ export const ReadingResult: React.FC<ReadingResultProps> = ({
           spreadName: localizedSpreadName,
           question,
           drawnCards: effectiveDrawnCards.map(d => ({
-            position: d.positionTitle,
+            position: getPositionTitle(spread.id, d.positionIndex, d.positionTitle),
             cardName: getCardName(d.card),
             thothTitle: getCardThothTitle(d.card),
             element: getElementName(d.card.element),
@@ -121,7 +124,12 @@ export const ReadingResult: React.FC<ReadingResultProps> = ({
       const data = await response.json();
       setAiAnalysis(data.interpretation);
     } catch {
-      setAiAnalysis(t('synthesisTitle', 'Gesamtsynthese der Legung'));
+      setAiAnalysis(
+        t(
+          'aiAnalysisErrorFallback',
+          'Die Online-Tiefenanalyse ist derzeit nicht erreichbar. Deine lokale Orakel-Deutung bleibt vollständig erhalten.'
+        )
+      );
     } finally {
       setIsLoadingAi(false);
     }
@@ -153,7 +161,7 @@ export const ReadingResult: React.FC<ReadingResultProps> = ({
       <motion.div
         key={drawn.positionIndex}
         whileHover={{ scale: 1.05 }}
-        onClick={() => setSelectedCard(drawn)}
+        onClick={() => setSelectedPositionIndex(drawn.positionIndex)}
         className={`relative cursor-pointer p-1 rounded-lg transition text-center ${
           isSelected ? 'ring-1 ring-[#c5a059] bg-[#c5a059]/15' : 'opacity-85 hover:opacity-100'
         }`}
@@ -303,7 +311,7 @@ export const ReadingResult: React.FC<ReadingResultProps> = ({
                     <motion.div
                       key={drawn.positionIndex}
                       whileHover={{ scale: 1.04 }}
-                      onClick={() => setSelectedCard(drawn)}
+                      onClick={() => setSelectedPositionIndex(drawn.positionIndex)}
                       className={`relative cursor-pointer p-1 rounded-lg transition ${
                         isSelected ? 'ring-1 ring-[#c5a059] bg-[#c5a059]/10' : 'opacity-80 hover:opacity-100'
                       }`}
@@ -724,7 +732,7 @@ export const ReadingResult: React.FC<ReadingResultProps> = ({
                 className="py-3 px-4 rounded bg-[#1a1a1c] border border-[#c5a059]/40 text-[#c5a059] hover:bg-[#27272a] hover:border-[#c5a059] text-xs font-mono uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition cursor-pointer shadow-md"
               >
                 <FileDown className="w-4 h-4 text-[#c5a059]" />
-                <span>PDF Exportieren</span>
+                <span>{t('exportPdfBtn', 'PDF Exportieren')}</span>
               </button>
 
               {isSaved && (

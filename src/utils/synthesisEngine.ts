@@ -77,7 +77,7 @@ export function generateReadingSynthesis(
   // Major Arcana importance text
   let arcanaSummary = '';
   const total = drawnCards.length;
-  const majorRatio = majorCount / total;
+  const majorRatio = total > 0 ? majorCount / total : 0;
 
   if (majorRatio >= 0.5) {
     arcanaSummary = `Hohe Dichte an Großen Arkana (${majorCount} von ${total} Karten). Dies deutet darauf hin, dass essenzielle schicksalhafte Wendepunkte, karmische Lektionen oder tiefe Transformationsphasen in deinem Leben wirken.`;
