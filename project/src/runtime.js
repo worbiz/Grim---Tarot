@@ -1895,8 +1895,9 @@ function TR() {
         var oe = -1;
         var F = 5;
         var K = -1;
+        var Y;
         if (typeof ne == "function") {
-          let Y2 = function() {
+          Y = function() {
             ne(i);
           };
         } else if (typeof MessageChannel !== "undefined") {
@@ -25008,11 +25009,12 @@ Check the render method of %s.`, Se(us) || "Unknown");
     c5.push("scrollEnd");
     var B8 = 0;
     var Xk = 0;
+    var Jk;
     if (typeof performance == "object" && typeof performance.now == "function") {
-      let Jk2 = function() {
+      var P8 = performance;
+      Jk = function() {
         return P8.now();
       };
-      var P8 = performance;
     } else {
       var O8 = Date;
       Jk = function() {

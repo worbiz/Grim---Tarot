@@ -12,6 +12,9 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebChromeClient;
+import android.webkit.ConsoleMessage;
+import android.util.Log;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -71,6 +74,7 @@ public class MainActivity extends Activity {
                 String path = uri.getPath();
                 if (path == null || path.isEmpty() || "/".equals(path)) path = "/index.html";
                 String assetPath = "www" + path;
+                Log.i("GrimTarot", "REQ " + assetPath);
 
                 try {
                     InputStream in = getAssets().open(assetPath, 0);
@@ -82,6 +86,7 @@ public class MainActivity extends Activity {
                     }
                     return new WebResourceResponse(mime, null, 200, "OK", headers, in);
                 } catch (IOException e) {
+                    Log.w("GrimTarot", "MISS " + assetPath + " : " + e);
                     if (!assetPath.contains(".")) {
                         try {
                             InputStream in = getAssets().open("www/index.html", 0);
@@ -92,6 +97,24 @@ public class MainActivity extends Activity {
                     }
                     return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, new ByteArrayInputStream("Not found".getBytes()));
                 }
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                Log.i("GrimTarot", "PAGE FINISHED " + url);
+            }
+
+            @Override
+            public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                Log.e("GrimTarot", "ERR " + errorCode + " " + description + " " + failingUrl);
+            }
+        });
+
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage consoleMessage) {
+                Log.i("GrimTarotJS", consoleMessage.messageLevel() + " " + consoleMessage.message() + " @" + consoleMessage.sourceId() + ":" + consoleMessage.lineNumber());
+                return true;
             }
         });
 

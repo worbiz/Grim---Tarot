@@ -1,7 +1,7 @@
 {
   "name": "grimtarot",
   "private": true,
-  "version": "1.0.5",
+  "version": "1.0.8",
   "type": "module",
   "description": "GrimTarot - Aleister Crowley Thoth Tarot Orakel (reconstructed source project)",
   "scripts": {

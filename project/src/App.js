@@ -2,10 +2,16 @@ import { je, m, VR } from './runtime.js';
 import { Ya, gC } from './i18n/language.js';
 import { c0, d0, hC } from './lib/icons.js';
 import { Hd } from './lib/tarot-logic.js';
+import { bC } from './components/Navbar.js';
 import { uF } from './components/LanguageSelector.js';
+import { iB } from './components/SpreadSelection.js';
 import { rB } from './components/CardShuffleDraw.js';
+import { QO } from './components/ReadingResult.js';
 import { eF } from './components/CardLexicon.js';
+import { tF } from './components/ReadingJournal.js';
 import { nF } from './components/ThothGuide.js';
+import { lF } from './components/InfoView.js';
+import { spreads as Co } from './data/spreads.js';
 
 function cF() {
   const [r2, i] = je.useState("spreads");
