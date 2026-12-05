@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WWW_DIR="${1:-$ROOT/../www}"
-VERSION="${VERSION:-1.0.2}"
+VERSION="${VERSION:-1.0.5}"
 OUT="${2:-$ROOT/build/grimtarot-${VERSION}-debug.apk}"
 
 SDK="${ANDROID_SDK_ROOT:-/home/johndoe/Android/Sdk}"
