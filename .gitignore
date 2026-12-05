@@ -1,8 +1,27 @@
+# Build outputs
+android-wrapper/build/
+project/dist/
+project/node_modules/
 node_modules/
-build/
+.pnpm-store/
 dist/
-coverage/
+
+# OS/editor
 .DS_Store
 *.log
-.env*
-!.env.example
+
+# Large raw extraction (can be regenerated from apk)
+apk_extracted/
+
+# Local APKs (optional binaries)
+*.apk
+
+# Build scratch / temp
+build-fix/
+src-project/
+
+# pnpm dlx cache residue
+.pnpm-store/
+
+# Redundant build scratch (source moved to android-wrapper)
+build-fix/
