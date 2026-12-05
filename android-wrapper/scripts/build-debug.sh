@@ -25,8 +25,9 @@ mkdir -p "$WORK/classes" "$WORK/gen" "$WORK/apk" "$ROOT/build"
 "$AAPT2" compile --dir "$ROOT/res" -o "$WORK/res.zip"
 "$AAPT2" link -o "$WORK/base.apk" -I "$AJAR" --manifest "$ROOT/AndroidManifest.xml" --java "$WORK/gen" --auto-add-overlay "$WORK/res.zip"
 
-"$JAVAC" -source 1.8 -target 1.8 -classpath "$AJAR" -d "$WORK/classes" "$ROOT/src/com/rhodon/grimtarot/MainActivity.java"
-"$D8" --min-api 24 --output "$WORK/" "$WORK/classes/com/rhodon/grimtarot/"*.class
+JAVA_FILES=$(find "$ROOT/src" -name '*.java')
+"$JAVAC" -source 1.8 -target 1.8 -classpath "$AJAR" -d "$WORK/classes" $JAVA_FILES
+"$D8" --min-api 24 --output "$WORK/" $(find "$WORK/classes" -name '*.class')
 
 python3 - "$WORK" "$WWW_DIR" <<'PY'
 import zipfile, os, sys
